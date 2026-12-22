@@ -34,7 +34,6 @@
       "name": "Execute a command",
       "credentials": {
         "sshPassword": {
-          "id": "POadheQI6kEIUwHc",
           "name": "SSH Password account"
         }
       }
@@ -55,7 +54,6 @@
       "name": "Download a file",
       "credentials": {
         "sshPassword": {
-          "id": "POadheQI6kEIUwHc",
           "name": "SSH Password account"
         }
       }
@@ -88,8 +86,7 @@
   },
   "versionId": "a9b45678-7eed-4d66-9b8f-04516628c731",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "b2080ab2a2375c19f295168e34fd1532ea78a5c9a21d651e84c080507d8f99a4"
+    "templateCredsSetupCompleted": true
   },
   "nodeGroups": [],
   "id": "QRd9nb5JaPSfuyhX",

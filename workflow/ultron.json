@@ -52,7 +52,6 @@
       "webhookId": "b40ffa4b-0614-4610-9bfc-14e3e6432425",
       "credentials": {
         "gmailOAuth2": {
-          "id": "R5h5m95kAM7le1wL",
           "name": "Gmail account 5"
         }
       }
@@ -73,7 +72,6 @@
       "webhookId": "d4684257-69b1-4b97-ab7b-f12fb51395cd",
       "credentials": {
         "gmailOAuth2": {
-          "id": "R5h5m95kAM7le1wL",
           "name": "Gmail account 5"
         }
       }
@@ -96,7 +94,6 @@
       "webhookId": "a2822887-23f5-47dd-9cac-b8c6feb965de",
       "credentials": {
         "gmailOAuth2": {
-          "id": "R5h5m95kAM7le1wL",
           "name": "Gmail account 5"
         }
       }
@@ -117,7 +114,6 @@
       "webhookId": "cd5fa174-bf39-4d4e-a731-d0e7173bf145",
       "credentials": {
         "gmailOAuth2": {
-          "id": "R5h5m95kAM7le1wL",
           "name": "Gmail account 5"
         }
       }
@@ -140,7 +136,6 @@
       "webhookId": "6fb03de4-21c3-448d-8bdd-8ea994adcc9b",
       "credentials": {
         "gmailOAuth2": {
-          "id": "R5h5m95kAM7le1wL",
           "name": "Gmail account 5"
         }
       }
@@ -197,14 +192,13 @@
       "name": "Search the web in Tavily",
       "credentials": {
         "tavilyApi": {
-          "id": "8ikZNHISOrJVgqCb",
           "name": "Tavily account 2"
         }
       }
     },
     {
       "parameters": {
-        "endpointUrl": "http://host.docker.internal:8931/mcp",
+        "endpointUrl": "http://playwright-mcp-host:8931/mcp",
         "options": {
           "timeout": 60000
         }
@@ -233,7 +227,6 @@
       "name": "OpenRouter Chat Model",
       "credentials": {
         "openRouterApi": {
-          "id": "oyVV88dn6wAjrteG",
           "name": "OpenRouter account"
         }
       }
@@ -253,7 +246,6 @@
       "name": "OpenRouter Chat Model1",
       "credentials": {
         "openRouterApi": {
-          "id": "MABxYF0tcYjuD4el",
           "name": "OpenRouter account 2"
         }
       }
@@ -273,7 +265,6 @@
       "name": "OpenRouter Chat Model2",
       "credentials": {
         "openRouterApi": {
-          "id": "RmrujaDmtDg4as2j",
           "name": "OpenRouter account 3"
         }
       }
@@ -306,7 +297,6 @@
       "name": "Get row(s) in sheet in Google Sheets",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "gGsM74JrDTuYzQ4u",
           "name": "Google Sheets account"
         }
       }
@@ -339,7 +329,6 @@
       "name": "Get row(s) in sheet in Google Sheets1",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "gGsM74JrDTuYzQ4u",
           "name": "Google Sheets account"
         }
       }
@@ -374,7 +363,6 @@
       "name": "Delete rows or columns from sheet in Google Sheets",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "gGsM74JrDTuYzQ4u",
           "name": "Google Sheets account"
         }
       }
@@ -409,7 +397,6 @@
       "name": "Delete rows or columns from sheet in Google Sheets1",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "gGsM74JrDTuYzQ4u",
           "name": "Google Sheets account"
         }
       }
@@ -530,7 +517,6 @@
       "name": "Append row in sheet in Google Sheets",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "gGsM74JrDTuYzQ4u",
           "name": "Google Sheets account"
         }
       }
@@ -673,7 +659,6 @@
       "name": "Append row in sheet in Google Sheets1",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "gGsM74JrDTuYzQ4u",
           "name": "Google Sheets account"
         }
       }
@@ -710,7 +695,6 @@
       "name": "OpenRouter Chat Model3",
       "credentials": {
         "openRouterApi": {
-          "id": "6XuQi7QYfjZgRkfF",
           "name": "OpenRouter account 4"
         }
       }
@@ -790,7 +774,6 @@
       "name": "OpenRouter Chat Model4",
       "credentials": {
         "openRouterApi": {
-          "id": "phMU5eIS4g6W24wY",
           "name": "OpenRouter account 5"
         }
       }
@@ -1102,8 +1085,7 @@
   },
   "versionId": "24c1cef4-6cb5-4932-8e68-f3349bc7b442",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "b2080ab2a2375c19f295168e34fd1532ea78a5c9a21d651e84c080507d8f99a4"
+    "templateCredsSetupCompleted": true
   },
   "nodeGroups": [],
   "id": "bapIOuxgNvVT5IiB",

@@ -346,7 +346,7 @@ Complete the initial n8n account setup.
 
 Once n8n is running, import the exported workflows.
 
-The repository should contain:
+From the repository root, the exported workflows are located at:
 
 ```text
 workflow/
@@ -359,14 +359,14 @@ workflow/
 1. Open the n8n dashboard.
 2. Navigate to the workflow section.
 3. Select the option to import a workflow.
-4. Choose `ultron.json`.
+4. Choose `workflow/ultron.json` from the repository.
 5. Review the imported nodes.
 6. Save the workflow.
 
 ### Step 2 — Import the System Workflow
 
 1. Create or open the workflow import interface.
-2. Import `system-workflow.json`.
+2. Import `workflow/system-workflow.json` from the repository.
 3. Review its nodes.
 4. Save the workflow.
 

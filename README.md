@@ -256,6 +256,12 @@ ULTRON-Personal-AI-Assistant/
 | `LICENSE` | Project licensing |
 | `.gitignore` | Files excluded from Git |
 
+### Documentation
+
+- [Architecture](documentation/architecture.md) — system design and component interactions.
+- [Installation](documentation/installation.md) — deployment and integration setup.
+- [Agents](documentation/agents.md) — responsibilities and tools for all five components.
+
 ---
 
 # ◈ 06 — INSTALLATION

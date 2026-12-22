@@ -281,7 +281,7 @@ The project uses two main n8n workflows.
 File:
 
 ```text
-workflow/ultron.json
+../workflow/ultron.json
 ```
 
 Contains the main conversational interface, AI orchestrator and specialist agent integrations.
@@ -291,7 +291,7 @@ Contains the main conversational interface, AI orchestrator and specialist agent
 File:
 
 ```text
-workflow/system-workflow.json
+../workflow/system-workflow.json
 ```
 
 Contains the separate workflow used by the System Agent for terminal and system operations.
