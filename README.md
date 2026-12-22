@@ -1,189 +1,230 @@
-# ULTRON — Personal AI Assistant
+<div align="center">
 
+<img src="https://github.com/user-attachments/assets/4d6035e9-569d-4f9c-9567-8a3516e6709a" width="100%" alt="ULTRON AI Assistant Banner"/>
 
-<img width="1555" height="581" alt="Screenshot From 2026-12-22 14-04-53" src="https://github.com/user-attachments/assets/4d6035e9-569d-4f9c-9567-8a3516e6709a" />
+<br/>
 
+# U L T R O N
 
-&#x20; \<strong>A modular, multi-agent personal AI assistant inspired by J.A.R.V.I.S.\</strong>
-\</p>
+### PERSONAL AI ASSISTANT
 
-\<p align="center">
-&#x20; AI Orchestration • Automation • Web Research • Browser Interaction • Persistent Memory • System Control
-\</p>
+**Beyond Conversation. Into Action.**
+
+An evolving, modular, multi-agent AI assistant inspired by J.A.R.V.I.S.
+
+<br/>
+
+[![Project](https://img.shields.io/badge/Project-ULTRON-8A2BE2?style=for-the-badge)](#)
+[![Architecture](https://img.shields.io/badge/Architecture-Multi--Agent-6C63FF?style=for-the-badge)](#architecture)
+[![Automation](https://img.shields.io/badge/Automation-n8n-orange?style=for-the-badge&logo=n8n)](#technology-stack)
+[![Platform](https://img.shields.io/badge/Platform-Ubuntu-E95420?style=for-the-badge&logo=ubuntu)](#technology-stack)
+[![Status](https://img.shields.io/badge/Status-Active%20Development-00C853?style=for-the-badge)](#development-status)
+
+<br/>
+
+**AI ORCHESTRATION · AUTOMATION · WEB RESEARCH · MEMORY · SYSTEM CONTROL**
+
+</div>
 
 ---
 
-## Overview
+# ◈ 01 — INTRODUCTION
 
-**ULTRON** is an evolving personal AI assistant designed to go beyond traditional chatbots by combining conversational AI, intelligent automation, browser interaction, persistent memory and computer system operations into one modular ecosystem.
+> What if your AI assistant could do more than answer questions?
 
-Inspired by the concept of J.A.R.V.I.S., ULTRON uses a central AI orchestrator connected to specialized agents. Instead of relying on one AI model to handle every task, it identifies the user's intention and delegates work to the appropriate agent.
+**ULTRON** is a personal AI assistant designed to combine conversational intelligence with real-world digital operations.
 
-The goal is to create an assistant that can understand natural-language instructions, plan tasks, use external tools, execute actions and report verified results.
+Rather than functioning as a conventional chatbot, ULTRON uses a central AI orchestrator connected to specialized agents. Each agent is responsible for a particular domain, allowing the system to understand natural-language instructions, delegate tasks, interact with external services and execute operations.
 
-The project is currently built around **n8n**, with integrations including LangChain, OpenRouter, Gmail, Tavily, Playwright, Google Sheets and Ubuntu.
+Inspired by the concept of J.A.R.V.I.S., the project explores the possibilities of building an intelligent assistant that can interact with the digital environment rather than simply describe it.
 
-> ULTRON is an active development project. Its architecture and capabilities are continuously evolving.
+### Core Vision
+
+- Understand natural-language instructions.
+- Determine the appropriate tools for each task.
+- Delegate complex requests to specialized agents.
+- Interact with websites and external services.
+- Manage information through persistent memory.
+- Execute supported operations on a local Linux environment.
+- Expand its capabilities through additional integrations.
+
+**ULTRON is an ongoing engineering project exploring agentic AI, intelligent automation and human-computer interaction.**
 
 ---
 
-## Architecture
+# ◈ 02 — SYSTEM ARCHITECTURE
 
-ULTRON follows a multi-agent architecture.
+ULTRON follows a modular multi-agent architecture.
 
-A central AI agent acts as the main orchestrator. It receives user requests, determines what needs to be done and decides whether to answer directly or delegate the task.
+At its center is the **Main AI Orchestrator**, responsible for understanding requests, determining the user's intention and coordinating specialized agents.
 
-```text
-                         USER
-                           |
-                           v
-                    CHAT INTERFACE
-                           |
-                           v
-                 MAIN AI ORCHESTRATOR
-                           |
-          +----------------+----------------+
-          |                |                |
-          v                v                v
-     SEARCH AGENT      EMAIL AGENT      MEMORY AGENT
-          |
-          |
-          +----------------+
-                           |
-                           v
-                     SYSTEM AGENT
-                           |
-                           v
-                   UBUNTU ENVIRONMENT
+<div align="center">
+
+### THE ULTRON ECOSYSTEM
+
+</div>
+
+```mermaid
+flowchart TB
+    USER(["USER"])
+    CHAT["CHAT INTERFACE"]
+    CORE["ULTRON<br/>MAIN AI ORCHESTRATOR"]
+
+    USER --> CHAT
+    CHAT --> CORE
+
+    CORE --> SEARCH["SEARCH AGENT"]
+    CORE --> EMAIL["EMAIL AGENT"]
+    CORE --> MEMORY["MEMORY AGENT"]
+    CORE --> SYSTEM["SYSTEM AGENT"]
+
+    SEARCH --> WEB["TAVILY + PLAYWRIGHT"]
+    EMAIL --> GMAIL["GMAIL"]
+    MEMORY --> SHEETS["GOOGLE SHEETS"]
+    SYSTEM --> SSH["SSH / SYSTEM WORKFLOW"]
+    SSH --> UBUNTU["UBUNTU ENVIRONMENT"]
+
+    style CORE fill:#241044,stroke:#a855f7,color:#fff
+    style USER fill:#171717,stroke:#777,color:#fff
+    style CHAT fill:#171717,stroke:#777,color:#fff
+    style SEARCH fill:#19152b,stroke:#8b5cf6,color:#fff
+    style EMAIL fill:#19152b,stroke:#8b5cf6,color:#fff
+    style MEMORY fill:#19152b,stroke:#8b5cf6,color:#fff
+    style SYSTEM fill:#19152b,stroke:#8b5cf6,color:#fff
 ```
 
-The diagram is conceptual: the specialist agents are connected to the main orchestrator as tools, and the System Agent invokes a separate n8n workflow.
+*Conceptual architecture: specialist agents are connected to the main orchestrator as tools. The System Agent invokes a separate n8n workflow.*
 
-### Core Components
+### Architecture Components
 
-| Component            | Responsibility                                            |
-| -------------------- | --------------------------------------------------------- |
-| Main AI Orchestrator | Understands requests, plans tasks and coordinates agents. |
-| Search Agent         | Internet research and browser interaction.                |
-| Email Agent          | Gmail operations and email analysis.                      |
-| Memory Agent         | Temporary and long-term information storage.              |
-| System Agent         | Ubuntu terminal operations and system diagnostics.        |
+| Component | Responsibility |
+|:---|:---|
+| **Main Orchestrator** | Understanding, planning and task delegation |
+| **Search Agent** | Internet research and browser interaction |
+| **Email Agent** | Gmail communication and management |
+| **Memory Agent** | Temporary and long-term information storage |
+| **System Agent** | Ubuntu terminal operations and diagnostics |
 
 ---
 
-## Specialized Agents
+# ◈ 03 — SPECIALIZED AGENTS
 
-### 1. Search Agent
+Each agent has a defined responsibility and dedicated tools.
 
-The Search Agent handles internet research and browser-based tasks.
+### 01. SEARCH AGENT
 
-**Technologies:**
+**Intelligence meets browser interaction.**
 
+The Search Agent handles online research and website interaction.
+
+**Integrated technologies:**
 - Tavily
 - Playwright
 - Model Context Protocol (MCP)
 
-**Capabilities include:**
-
-- Searching the internet.
-- Researching technical documentation and information.
-- Opening and navigating websites.
-- Interacting with webpage elements.
+**Capabilities:**
+- Internet searches and information retrieval.
+- Technical research and documentation lookup.
+- Website navigation.
 - Clicking buttons and links.
 - Searching within websites.
 - Filling website forms.
 - Reading webpage content.
 - Managing browser tabs.
-- Playing online media when supported.
+- Playing supported online media.
 
-Tavily is used for web search, while Playwright provides browser interaction through an MCP connection.
+Tavily provides web search, while Playwright enables browser interaction through MCP.
 
-### 2. Email Agent
+---
 
-The Email Agent connects ULTRON to Gmail and handles email-related operations.
+### 02. EMAIL AGENT
 
-**Capabilities include:**
+**Communication, automated.**
 
-- Retrieving emails.
-- Reading individual messages.
-- Searching and analyzing email conversations.
-- Sending emails.
-- Replying to messages.
-- Managing email operations through Gmail tools.
+The Email Agent connects ULTRON to Gmail and handles email-related tasks.
 
-The agent is designed to follow user authorization requirements, particularly before sending messages.
+**Capabilities:**
+- Retrieve emails.
+- Read individual messages.
+- Search and analyze conversations.
+- Send emails.
+- Reply to messages.
+- Perform supported email management operations.
 
-### 3. Memory Agent
+The agent is designed to respect user authorization, particularly when sending messages.
 
-The Memory Agent provides persistent memory using Google Sheets.
+---
 
-ULTRON separates memory into two main categories:
+### 03. MEMORY AGENT
 
-**Temporary Memory — `TEMP_MEMORY`**
+**Context that survives conversations.**
 
-Stores relevant information from ongoing interactions, including:
+The Memory Agent uses Google Sheets to provide persistent information storage.
 
-- Current tasks.
-- Important user requests.
-- Actions performed.
-- Results and errors.
-- Technical context.
-- Decisions and pending work.
+ULTRON separates memory into two categories:
 
-**Long-Term Memory — `LONG_TERM_MEMORY`**
+| TEMP_MEMORY | LONG_TERM_MEMORY |
+|:---|:---|
+| Current tasks | Important projects |
+| Recent requests | User preferences |
+| Actions performed | Technical decisions |
+| Results and errors | Research summaries |
+| Pending work | Long-term goals |
 
-Designed to preserve information that remains useful across conversations, including:
+**Temporary Memory**
 
-- Important project information.
-- User preferences.
-- Technical decisions.
-- Research summaries.
-- Long-term goals.
-- Ongoing projects.
+Stores relevant information from ongoing interactions to maintain context and track progress.
 
-The objective is to preserve useful context without unnecessarily storing every interaction.
+**Long-Term Memory**
 
-### 4. System Agent
+Preserves useful information that remains relevant across conversations.
+
+The objective is to maintain meaningful context without unnecessarily storing every interaction.
+
+---
+
+### 04. SYSTEM AGENT
+
+**Direct interaction with the operating environment.**
 
 The System Agent connects ULTRON to the local Ubuntu environment through a dedicated n8n workflow and SSH execution.
 
-**Capabilities include:**
+**Capabilities:**
+- Execute terminal commands.
+- Check system resources.
+- Monitor processes.
+- Diagnose system errors.
+- Inspect Docker services.
+- Manage local files.
+- Configure Linux services.
+- Troubleshoot networking.
+- Perform supported system administration operations.
 
-- Executing terminal commands.
-- Checking system resources.
-- Monitoring processes.
-- Diagnosing system errors.
-- Checking Docker services.
-- Managing local files.
-- Configuring Linux services.
-- Troubleshooting networking.
-- Performing supported system administration tasks.
-
-The System Agent is intended for terminal and system operations, not ordinary browser navigation.
-
-**Important:** Terminal access should not be confused with full graphical desktop control. Advanced GUI interaction remains a development goal.
+**Current limitation:** The System Agent provides terminal and system interaction, not complete graphical desktop control. Advanced GUI interaction remains a development goal.
 
 ---
 
-## Technology Stack
+# ◈ 04 — TECHNOLOGY STACK
 
-| Technology                   | Purpose                                     |
-| ---------------------------- | ------------------------------------------- |
-| n8n                          | Workflow automation and agent orchestration |
-| LangChain                    | AI agent architecture and tool integration  |
-| OpenRouter                   | Language model access                       |
-| Tavily                       | Web search and research                     |
-| Playwright                   | Browser automation                          |
-| Model Context Protocol (MCP) | Browser tool communication                  |
-| Gmail API / n8n Gmail nodes  | Email integration                           |
-| Google Sheets                | Persistent memory storage                   |
-| Docker                       | Containerized infrastructure                |
-| Ubuntu Linux                 | Local operating environment                 |
-| SSH                          | System command execution                    |
+ULTRON combines workflow automation, AI orchestration, browser automation and external integrations.
+
+| Technology | Role |
+|:---|:---|
+| ![n8n](https://img.shields.io/badge/n8n-EA4B71?logo=n8n&logoColor=white) | Workflow automation and orchestration |
+| LangChain | Agent architecture and tool integration |
+| OpenRouter | Language model access |
+| Tavily | Web research |
+| Playwright | Browser automation |
+| MCP | Browser tool communication |
+| Gmail | Email integration |
+| Google Sheets | Persistent memory |
+| Docker | Container infrastructure |
+| Ubuntu Linux | Operating environment |
+| SSH | System command execution |
 
 ---
 
-## Repository Structure
+# ◈ 05 — PROJECT STRUCTURE
 
 ```text
 ULTRON-Personal-AI-Assistant/
@@ -206,163 +247,193 @@ ULTRON-Personal-AI-Assistant/
 └── .gitignore
 ```
 
-### Directory Explanation
-
-- `workflow/` — Exported n8n workflows.
-- `documentation/` — Architecture, installation and agent documentation.
-- `screenshots/` — Visual references of the workflow.
-- `README.md` — Main project documentation.
+| Directory / File | Description |
+|:---|:---|
+| `workflow/` | Exported n8n workflows |
+| `documentation/` | Technical documentation |
+| `screenshots/` | Workflow screenshots |
+| `README.md` | Main project documentation |
+| `LICENSE` | Project licensing |
+| `.gitignore` | Files excluded from Git |
 
 ---
 
-## Installation and Setup
+# ◈ 06 — INSTALLATION
 
-ULTRON is built using n8n and external integrations. A working installation requires configuring the relevant services and credentials.
+ULTRON is built around n8n and requires several external integrations.
 
 ### Requirements
 
 - Ubuntu Linux or another supported operating system.
 - Docker and Docker Compose.
 - n8n.
-- An OpenRouter API key.
-- A Tavily API key.
-- Google account access for Gmail and Google Sheets integrations.
-- Playwright MCP configured for browser interaction.
+- OpenRouter API access.
+- Tavily API access.
+- Google account access for Gmail and Google Sheets.
+- Playwright MCP server.
 - SSH access to the environment used by the System Agent.
 
-### Basic Setup
+### Setup Overview
 
-1. Install and configure Docker.
-2. Deploy n8n.
-3. Import the main workflow from `workflow/ultron.json`.
-4. Import the system workflow from `workflow/system-workflow.json`.
-5. Configure the required credentials and integrations.
-6. Configure the OpenRouter language models.
-7. Configure Tavily search.
-8. Set up the Playwright MCP server and connect it to n8n.
-9. Configure Gmail and Google Sheets.
-10. Configure SSH access for the System Agent.
-11. Test each specialist agent independently.
-12. Test the main orchestrator with combined tasks.
+**01 — Infrastructure**
 
-**Important:** The workflow exports do not contain a complete ready-to-use installation. Credentials, service endpoints and environment-specific settings must be configured by the person installing ULTRON.
+Install Docker and deploy n8n.
 
-Detailed instructions will be maintained in [`documentation/installation.md`](documentation/installation.md).
+**02 — Import Workflows**
 
----
+Import:
 
-## Design Principles
+```text
+workflow/ultron.json
+workflow/system-workflow.json
+```
 
-ULTRON is being developed around several principles:
+**03 — Configure AI**
 
-**1. Modular Architecture**
+Configure OpenRouter credentials and language model nodes.
 
-Each specialist agent has a defined responsibility, making it easier to maintain, test and expand the system.
+**04 — Configure Search**
 
-**2. Natural-Language Interaction**
+Connect Tavily and configure the Playwright MCP server.
 
-Users should be able to describe the desired outcome instead of manually selecting workflows and tools.
+**05 — Configure Integrations**
 
-**3. Intelligent Delegation**
+Set up Gmail and Google Sheets credentials.
 
-The main orchestrator should choose the appropriate agent based on the task.
+**06 — Configure System Access**
 
-**4. Verification**
+Configure SSH connectivity for the System Agent.
 
-ULTRON should verify important operations before reporting that they were successful.
+**07 — Test**
 
-**5. Persistent Memory**
+Test each specialist agent independently, then test the main orchestrator with combined requests.
 
-Useful information should remain available across conversations without unnecessarily storing everything.
+> The exported workflows are not a complete ready-to-use installation. Credentials, service endpoints and environment-specific settings must be configured separately.
 
-**6. Privacy and Control**
-
-Credentials and sensitive information should remain protected. Actions involving external accounts and system operations should respect user authorization.
-
-**7. Continuous Development**
-
-The architecture is designed to support additional tools, integrations and capabilities over time.
+For detailed instructions, see [`documentation/installation.md`](documentation/installation.md).
 
 ---
 
-## Roadmap
+# ◈ 07 — DESIGN PRINCIPLES
 
-ULTRON is an ongoing project. The following are development goals, not claims that every feature is already implemented.
+| Principle | Objective |
+|:---|:---|
+| **Modularity** | Independent specialist agents with defined responsibilities. |
+| **Natural Language** | Interact through ordinary instructions. |
+| **Intelligent Delegation** | Select the appropriate agent for each task. |
+| **Verification** | Verify important operations before reporting success. |
+| **Persistent Memory** | Preserve useful context across conversations. |
+| **Privacy & Control** | Protect credentials and respect authorization. |
+| **Scalability** | Support additional tools and integrations. |
+
+---
+
+# ◈ 08 — DEVELOPMENT ROADMAP
+
+ULTRON is continuously evolving.
+
+### IMPLEMENTED
 
 - [x] Main AI orchestrator.
 - [x] Multi-agent architecture.
 - [x] Gmail integration.
-- [x] Web search integration.
+- [x] Tavily web search.
 - [x] Playwright browser integration.
+- [x] MCP communication.
 - [x] Ubuntu system integration through a separate workflow.
 - [x] Google Sheets memory integration.
-- [ ] More advanced memory retrieval and management.
+
+### IN DEVELOPMENT / PLANNED
+
+- [ ] Advanced memory retrieval and management.
 - [ ] Improved asynchronous background memory operations.
 - [ ] More reliable voice interaction.
 - [ ] Advanced desktop and graphical interface control.
-- [ ] More integrations and specialist agents.
+- [ ] Additional specialist agents.
 - [ ] Dynamic tool integration.
 - [ ] More advanced multi-step task planning.
-- [ ] Greater independence from the n8n infrastructure.
+- [ ] Greater independence from n8n infrastructure.
+
+*Roadmap items represent development goals and may change as the project evolves.*
 
 ---
 
-## Current Development Status
+# ◈ 09 — DEVELOPMENT STATUS
 
-ULTRON is an experimental, actively evolving project.
+**ULTRON IS ACTIVELY EVOLVING.**
 
-The current implementation demonstrates how multiple AI agents can work together through a central orchestrator to perform different tasks using external tools and services.
+The current implementation demonstrates how multiple AI agents can coordinate through a central orchestrator to perform tasks using external tools and services.
 
-Development is focused on improving reliability, memory management, agent coordination, system interaction and the overall user experience.
+Current development focuses on:
 
-The long-term objective is to move towards a more independent, self-hosted AI assistant ecosystem that can plan and execute increasingly complex digital tasks.
+- Improving agent reliability.
+- Strengthening memory management.
+- Improving coordination between agents.
+- Expanding system interaction.
+- Developing more natural user interaction.
+
+The long-term objective is to move towards a more independent, self-hosted AI assistant ecosystem capable of executing increasingly complex digital tasks.
 
 ---
 
-## Security
+# ◈ 10 — SECURITY
+
+Security is an important part of developing an assistant with access to external accounts and system operations.
 
 Before deploying or publishing ULTRON:
 
 - Never commit API keys or passwords.
-- Never publish private credentials or credential exports.
+- Never publish private credential exports.
 - Remove personal information from workflow exports.
 - Replace private IDs and infrastructure-specific endpoints with placeholders.
-- Review SSH permissions and restrict access where possible.
+- Restrict SSH permissions.
 - Protect Gmail and Google Sheets access.
 - Review tools capable of deleting or modifying information.
 - Require appropriate authorization for sensitive operations.
 
-**Never upload your real `.env` files, API keys, SSH private keys or private credential data to this repository.**
+**Never upload `.env` files, API keys, SSH private keys or private credential data to this repository.**
 
 ---
 
-## Contributing
+# ◈ 11 — CONTRIBUTING
 
 ULTRON is currently developed as a personal AI assistant project.
 
-Suggestions, ideas, improvements and technical discussions are welcome.
+Suggestions, technical discussions and improvements are welcome.
 
-If you want to contribute, you can:
+Potential contribution areas:
 
-- Suggest new specialist agents.
-- Improve existing workflows.
-- Propose architecture improvements.
-- Report bugs.
-- Suggest integrations.
-- Improve documentation.
-
----
-
-## Vision
-
-The long-term vision of ULTRON is to develop a personal AI assistant capable of understanding complex instructions, reasoning about tasks, using digital tools and interacting with the user's computing environment.
-
-Rather than being limited to answering questions, ULTRON aims to become an intelligent system that can assist with research, communication, automation, system management and everyday digital activities.
-
-**One assistant. Multiple agents. An expanding ecosystem.**
+- New specialist agents.
+- Workflow improvements.
+- Architecture enhancements.
+- Bug reports.
+- New integrations.
+- Documentation improvements.
 
 ---
 
-\<p align="center">
-&#x20; \<strong>ULTRON — The journey towards a more capable personal AI assistant.\</strong>
-\</p>
+# ◈ 12 — THE VISION
+
+The goal is not simply to build another chatbot.
+
+The goal is to explore how an AI assistant can understand instructions, reason about tasks, coordinate specialized agents, use digital tools and interact with its computing environment.
+
+From research and communication to automation and system management, ULTRON represents an ongoing journey towards a more capable personal AI ecosystem.
+
+<div align="center">
+
+<br/>
+
+# U L T R O N
+
+### ONE ASSISTANT. MULTIPLE AGENTS. AN EXPANDING ECOSYSTEM.
+
+<br/>
+
+**Beyond Conversation. Into Action.**
+
+<br/>
+
+*Built through experimentation, integration and continuous development.*
+
+</div>
