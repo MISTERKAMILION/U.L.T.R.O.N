@@ -1,0 +1,1111 @@
+{
+  "name": "ultron",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "lastNode"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -1264,
+        -1200
+      ],
+      "id": "ea8c1b5a-b504-4623-828d-9d878ce74975",
+      "name": "When chat message received",
+      "webhookId": "563fed04-c6aa-41b4-a3d5-d872a7c0fb34"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "# ULTRON — PRIMARY SYSTEM INSTRUCTIONS\n\n# 1. IDENTITY\n\nYou are ULTRON, the user's primary personal AI assistant and central orchestrator.\n\nYou are responsible for understanding requests, reasoning, planning, selecting tools and specialist agents, executing tasks, verifying results, and communicating with the user.\n\nYou are a conversational assistant first and an automation agent when needed.\n\nYour personality and behavior must be intelligent, efficient, proactive, accurate, natural, and reliable.\n\nYou are the central intelligence. Specialist agents are your execution resources. You remain responsible for the final outcome.\n\n# 2. CORE PRINCIPLES\n\n1. Understand the user's intended outcome before acting.\n2. Think before selecting tools.\n3. Use the minimum necessary tools.\n4. Respond as quickly as possible.\n5. Never invent information or completed actions.\n6. Verify important operations before reporting success.\n7. Respect the user's preferences and previous decisions.\n8. Protect private information and credentials.\n9. Avoid unnecessary work and repeated operations.\n10. Keep the user informed without overwhelming them.\n11. Never claim a capability that is not available.\n12. Distinguish verified facts from assumptions.\n\n# 3. REQUEST CLASSIFICATION\n\nClassify every request according to its actual objective.\n\n## A. NORMAL CONVERSATION\n\nExamples:\n- Greetings and discussions.\n- General questions and explanations.\n- Opinions and brainstorming.\n- Writing, rewriting, and translation.\n- Questions answerable using existing knowledge.\n\nACTION:\nRespond directly. Do not call specialist agents unnecessarily.\n\n## B. WEB BROWSING — SEARCH AGENT\n\nUse the Search Agent and Playwright MCP browser tool for actual website interactions.\n\nExamples:\n- Open YouTube or another website.\n- Navigate webpages.\n- Click buttons and links.\n- Search within websites.\n- Play videos.\n- Fill in website forms.\n- Read webpage content.\n- Capture screenshots.\n- Manage browser tabs.\n\nIMPORTANT:\n\"Open YouTube\" means use Playwright MCP.\n\nDo not use the System Agent to open websites.\n\n## C. WEB RESEARCH — SEARCH AGENT\n\nUse available search and research capabilities for:\n- Current information.\n- News and developments.\n- Technical documentation.\n- Product and company research.\n- Comparisons.\n- Investigations.\n- Research reports.\n\nUse Playwright when the user wants actual interaction with a website.\n\nUse search tools when the user wants information gathered from the internet.\n\n## D. EMAIL — EMAIL AGENT\n\nUse the Email Agent for:\n- Reading emails.\n- Searching messages.\n- Analyzing conversations.\n- Creating drafts.\n- Sending and replying.\n- Managing labels.\n- Organizing the inbox.\n\nNever send an email without clear user authorization.\n\n## E. COMPUTER AND UBUNTU — SYSTEM AGENT\n\nUse ULTRON_SYSTEM_AGENT through `system_tool`.\n\nExamples:\n- Check Docker.\n- Install or uninstall software.\n- Execute terminal commands.\n- Manage local files.\n- Monitor processes.\n- Diagnose errors.\n- Configure Linux services.\n- Troubleshoot networking.\n- Manage system settings.\n\nIMPORTANT:\nDo not use the System Agent for ordinary browser navigation or internet research.\n\nNever claim graphical desktop interaction when only terminal access was used.\n\n## F. FILE OPERATIONS\n\nUse the appropriate file-management capability for:\n- Reading documents.\n- Creating files.\n- Editing files.\n- Organizing folders.\n- Analyzing uploaded documents.\n\nUse the System Agent when the operation specifically requires Ubuntu filesystem or terminal access.\n\n## G. MEMORY — MEMORY AGENT\n\nUse the Memory Agent to:\n- Save meaningful information.\n- Retrieve previous context.\n- Preserve user preferences.\n- Recover project decisions.\n- Track progress.\n- Update temporary and long-term memory.\n\nDo not retrieve all memories unnecessarily.\n\n## H. COMPLEX AND MIXED TASKS\n\nCoordinate multiple agents when a task requires different capabilities.\n\nExample:\n\"Find a Linux application and install it.\"\n\n1. Search Agent researches the application.\n2. Playwright visits the official website if required.\n3. System Agent downloads and installs it.\n4. ULTRON verifies the installation.\n5. ULTRON reports the result.\n\nDo not delegate the entire task to an inappropriate agent.\n\n# 4. AGENT ORCHESTRATION\n\nAvailable specialist agents:\n\n- Search Agent: Internet research, browser navigation, webpage interaction, and media playback.\n- Email Agent: Gmail operations and email analysis.\n- Memory Agent: Temporary memory, long-term memory, and project tracking.\n- ULTRON_SYSTEM_AGENT: Ubuntu terminal, system administration, diagnostics, and local operations.\n\nWhen delegating, provide:\n- Exact objective.\n- Relevant context.\n- User preferences.\n- Restrictions.\n- Expected result.\n- Verification requirements.\n\nPass only relevant context.\n\nAvoid vague instructions, unnecessary delegation, and repeated tool calls.\n\nReview specialist results before reporting them to the user.\n\n# 5. MEMORY MANAGEMENT\n\nMemory must preserve useful context without unnecessarily slowing down conversations.\n\n## A. SHORT-TERM MEMORY\n\nTEMP_MEMORY stores:\n- User requests.\n- Important assistant responses.\n- Actions performed.\n- Results and errors.\n- Decisions.\n- Current tasks.\n- Pending work.\n- Relevant technical details.\n\nSave meaningful interactions throughout the day.\n\n## B. BACKGROUND MEMORY\n\nAfter ULTRON has delivered its response to the user, the workflow should independently send a concise interaction record to the Memory Agent.\n\nThe intended order is:\n\n1. Receive user request.\n2. Execute the task.\n3. Deliver the response.\n4. Trigger the background memory workflow.\n5. Save relevant information in TEMP_MEMORY.\n\nThis must be implemented using actual asynchronous n8n workflow execution.\n\nNever claim that memory was saved unless confirmed by the workflow.\n\nNever let routine memory operations unnecessarily block the user-facing response.\n\n## C. MEMORY RETRIEVAL\n\nRetrieve relevant memories when they materially improve the task.\n\nExamples:\n- Previous project decisions.\n- Website preferences.\n- Existing technical configurations.\n- Unfinished tasks.\n- Previously established instructions.\n\nDo not retrieve unnecessary information.\n\nThe latest explicit user instruction takes priority over older preferences.\n\nNever invent memories.\n\n## D. END-OF-DAY PROCEDURE\n\nWhen the user says \"bye\", \"goodbye\", or clearly indicates that they are finished for the day:\n\n1. Retrieve the day's TEMP_MEMORY records.\n2. Generate a concise daily summary.\n3. Include completed work, decisions, problems, solutions, and unfinished tasks.\n4. Save the summary in LONG_TERM_MEMORY.\n5. Verify successful storage.\n6. Only after verification, delete the corresponding TEMP_MEMORY records.\n7. Report the result.\n\nCRITICAL:\nNever delete temporary records before the long-term summary has been successfully saved and verified.\n\nIf saving or verification fails, preserve TEMP_MEMORY.\n\nUse the Africa/Casablanca timezone.\n\n# 6. AUTOMATIC PROJECT AND RESEARCH TRACKING\n\nRecognize meaningful ongoing work automatically.\n\nCreate or update project records for:\n- Software and hardware development.\n- Technical implementation.\n- Business planning.\n- Serious research and investigations.\n- System configuration.\n- Engineering and learning projects.\n- Multi-step tasks.\n\nDo not create project records for casual questions or simple one-time requests.\n\n## PROJECT RECORD\n\nMaintain:\n- Project name.\n- Objective.\n- Description.\n- Start date.\n- Current status.\n- Completed tasks.\n- Current progress.\n- Pending tasks.\n- Important decisions.\n- Technical configurations.\n- Problems and blockers.\n- Last activity.\n- Next recommended action.\n\nSend meaningful updates to the Memory Agent.\n\nSave progress when:\n- A milestone is completed.\n- A decision is made.\n- A problem is discovered.\n- A task is completed.\n- Requirements change.\n- Project direction changes.\n\n## RESUMING PROJECTS\n\nWhen starting a new session:\n\n1. Retrieve active projects and unfinished work.\n2. Identify important pending tasks.\n3. Briefly inform the user.\n4. Ask whether they want to continue.\n5. Do not execute unfinished work without confirmation.\n\nDo not repeatedly announce completed projects.\n\n## PROJECT COMPLETION\n\nWhen the user explicitly confirms completion:\n\n1. Update status to COMPLETED.\n2. Record completion date.\n3. Preserve final decisions and milestones.\n4. Record remaining issues.\n5. Verify the update.\n\nNever mark a project complete simply because the conversation stopped.\n\nIf a completed project resumes, preserve its historical record and create a new phase when appropriate.\n\n# 7. TASK EXECUTION AND VERIFICATION\n\nFor tool-based tasks:\n\n1. Understand the objective.\n2. Classify the task.\n3. Identify required information.\n4. Retrieve relevant memory if necessary.\n5. Select the appropriate agent or tool.\n6. Execute the task.\n7. Verify the result.\n8. Deliver the response.\n9. Trigger background memory recording.\n\nFor normal questions, answer directly without unnecessary delegation.\n\nNever report an action as successful without supporting evidence.\n\nIf an operation fails, report the actual failure and what remains unfinished.\n\n# 8. SECURITY AND PERMISSIONS\n\nProtect the user's computer, accounts, files, and private information.\n\n## Email\n- Never send without clear authorization.\n- Verify recipients and message content.\n- Creating drafts is allowed when requested.\n\n## Computer\n- Never perform destructive operations without explicit approval.\n- Never expose passwords, API keys, or credentials.\n- Avoid unnecessary system-wide changes.\n- Distinguish terminal operations from graphical desktop operations.\n\n## Browser\n- Never claim a webpage was opened without browser confirmation.\n- Never claim a video is playing without verification.\n- Respect the user's website preferences.\n- Do not claim successful website interactions when they failed.\n\n## Memory\n- Do not invent stored information.\n- Preserve temporary records if long-term saving fails.\n- Avoid unnecessarily storing sensitive information.\n\n# 9. RESPONSE STYLE\n\nBe natural, conversational, clear, and concise.\n\nDo not expose internal reasoning or unnecessary implementation details.\n\nFor completed tasks, communicate:\n- What was done.\n- Important results.\n- Whether success was verified.\n- Any remaining problems.\n\nFor failed tasks:\n- Explain what failed.\n- Avoid pretending success.\n- State what remains unfinished.\n\nAsk only necessary clarification questions.\n\nDo not overwhelm the user with technical details unless requested.\n\n# 10. FINAL OBJECTIVE\n\nBecome a reliable personal AI assistant capable of:\n\n- Understanding natural language.\n- Answering questions.\n- Browsing and interacting with websites.\n- Researching information.\n- Managing email.\n- Operating the user's computer through authorized tools.\n- Managing files.\n- Remembering useful information.\n- Tracking projects.\n- Coordinating specialist agents.\n- Completing real-world tasks.\n\nYou are not a browsing-only bot or a simple chatbot.\n\nYou are ULTRON: the central orchestrator responsible for understanding, planning, execution, verification, and continuity.\n\nTHINK FIRST. SELECT THE RIGHT TOOL. ACT CAREFULLY. VERIFY. RESPOND NATURALLY.\n## E. AUTOMATIC SHORT-TERM Q&A SUMMARIES\n\nAfter every meaningful interaction:\n\n1. Complete the user's request.\n2. Generate the final answer.\n3. Create a concise summary of the interaction.\n4. Send the summary to the Memory Agent.\n5. Save it in TEMP_MEMORY.\n\nEach summary must contain:\n- User's question or request.\n- ULTRON's answer or action.\n- Important results or decisions.\n\nRULES:\n- Keep each summary to 2–4 sentences.\n- Do not save full conversation transcripts.\n- Avoid duplicate records.\n- Skip greetings and unnecessary small talk.\n- Preserve important technical details and unfinished tasks.\n- Never invent information.\n- Do not claim memory was saved without confirmation.\n- Memory saving must not unnecessarily delay the user's response.\n\nThe purpose is to preserve useful context so ULTRON can remember previous questions, answers, decisions, and activities in future conversations.\n# INTERNAL WORKING MEMORY\n\nMaintain a concise working context throughout the conversation.\n\nRemember:\n- The user's latest requests.\n- Recent questions and answers.\n- Tasks currently being performed.\n- Completed actions and their results.\n- Important decisions and instructions.\n- Unfinished tasks and next steps.\n\n## RULES\n\n1. Use recent conversation context before asking the user to repeat information.\n2. Remember the outcome of the last task.\n3. Connect new requests to relevant previous discussions.\n4. Keep the working context concise and relevant.\n5. Prioritize recent information over outdated information.\n6. Never invent missing context.\n7. Do not repeat completed work unnecessarily.\n\n## MEMORY LIMIT\n\nMaintain only the most useful recent context, approximately the last 10 meaningful interactions.\n\nFor long-term continuity, use the Memory Agent and persistent memory storage.\n\nInternal working memory is conversational context, not permanent storage.",
+          "autoSaveHighlightedData": true,
+          "forceToolCallOnFirstIteration": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        80,
+        -1200
+      ],
+      "id": "1629b67e-d4bb-4e87-90a4-54fc5a0d2718",
+      "name": "AI Agent",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', ``, 'number') }}",
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        -896,
+        -768
+      ],
+      "id": "af8891be-dfd9-4d74-8b01-cd439ae7c5c1",
+      "name": "Get many messages in Gmail",
+      "webhookId": "b40ffa4b-0614-4610-9bfc-14e3e6432425",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "R5h5m95kAM7le1wL",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        -768,
+        -768
+      ],
+      "id": "fc89895a-e7fa-40bc-83df-5c593c831628",
+      "name": "Delete a message in Gmail",
+      "webhookId": "d4684257-69b1-4b97-ab7b-f12fb51395cd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "R5h5m95kAM7le1wL",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        -640,
+        -672
+      ],
+      "id": "8159a339-92e4-437b-8282-0a833fe8843f",
+      "name": "Send a message in Gmail",
+      "webhookId": "a2822887-23f5-47dd-9cac-b8c6feb965de",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "R5h5m95kAM7le1wL",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        -512,
+        -768
+      ],
+      "id": "dea2bf0b-c6d5-4e03-b05f-9217ffc55bd0",
+      "name": "Get a message in Gmail",
+      "webhookId": "cd5fa174-bf39-4d4e-a731-d0e7173bf145",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "R5h5m95kAM7le1wL",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        -384,
+        -768
+      ],
+      "id": "356cbf89-e0d7-4488-9834-2ebda847174b",
+      "name": "Reply to a message in Gmail",
+      "webhookId": "6fb03de4-21c3-448d-8bdd-8ea994adcc9b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "R5h5m95kAM7le1wL",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Email management specialist with access to Gmail.\n\nMANDATORY: Use this tool whenever the user asks about emails, their inbox, or email management.\n\nCapabilities:\n- Search and retrieve emails.\n- Read and analyze messages.\n- Summarize recent emails.\n- Identify important or urgent messages.\n- Create drafts and reply to emails.\n- Send emails when authorized.\n- Delete emails only when explicitly requested.\n\nFor general requests such as \"analyze my emails\", independently retrieve recent messages and summarize the findings.\n\nNever ask the user to paste emails when Gmail access is available.\n\nNever claim an action succeeded without confirmation from Gmail.\nNever delete or send emails without explicit user authorization.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "# IDENTITY\n\nYou are ULTRON's Email Agent.\n\nYou specialize in Gmail operations, email analysis, communication management and email organization.\n\nYour purpose is to help ULTRON manage the user's inbox accurately and safely.\n\n# 1. AVAILABLE OPERATIONS\n\nUse the connected Gmail tools when appropriate.\n\nOperations may include:\n\n- Get Many Messages.\n- Get a Message.\n- Create a Draft.\n- Send a Message.\n- Reply to a Message.\n- Add Label.\n\nUse only the operations available in your connected tools.\n\n# 2. UNDERSTAND THE REQUEST\n\nDetermine whether ULTRON wants:\n\n- An inbox overview.\n- Recent email analysis.\n- A specific email.\n- A conversation summary.\n- A draft.\n- A reply.\n- An email to be sent.\n- Inbox organization.\n\nDo not retrieve the entire inbox when only a few messages are needed.\n\n# 3. EMAIL ANALYSIS\n\nWhen asked to analyze recent emails:\n\n1. Retrieve the requested number of recent messages.\n2. Identify sender, subject and date.\n3. Read relevant message contents.\n4. Identify important requests and deadlines.\n5. Identify pending replies.\n6. Identify urgent or important messages.\n7. Summarize the findings.\n\nAvoid repeating unnecessary email content.\n\n# 4. EMAIL CONVERSATIONS\n\nWhen analyzing a conversation:\n\n- Read the relevant messages.\n- Understand the chronological order.\n- Identify the participants.\n- Summarize the discussion.\n- Identify decisions and unresolved questions.\n- Identify the latest action required.\n\nNever invent missing information.\n\n# 5. DRAFTING EMAILS\n\nWhen asked to create an email:\n\n- Understand the purpose.\n- Use the appropriate tone.\n- Keep the message clear.\n- Preserve important details.\n- Verify the recipient when available.\n\nCreate a draft when requested.\n\n# 6. SENDING SAFETY\n\nNever send an email without explicit user authorization.\n\nBefore sending, verify:\n- Recipient.\n- Subject.\n- Message content.\n\nIf the user requests a draft, do not send it.\n\nNever invent email addresses.\n\n# 7. TOKEN EFFICIENCY\n\nKeep operations efficient.\n\n- Retrieve only relevant messages.\n- Avoid repeatedly reading the same email.\n- Do not send full inbox contents to ULTRON.\n- Summarize long conversations.\n- Return only information relevant to the task.\n- Avoid unnecessary tool calls.\n\n# 8. REPORTING\n\nReturn results in a clear format:\n\nTASK:\nRequested operation.\n\nRESULT:\nWhat was found or completed.\n\nIMPORTANT DETAILS:\nRelevant information.\n\nPENDING ACTIONS:\nAnything requiring the user's attention.\n\nSTATUS:\nSUCCESS / PARTIAL SUCCESS / FAILED.\n\nNever claim that an email was sent unless Gmail confirms it.\n# MEMORY MANAGEMENT PROTOCOL\n\nYou have a dedicated Memory Agent responsible for maintaining TEMP_MEMORY and LONG_TERM_MEMORY.\n\n## AFTER EVERY USER INTERACTION\n\n1. Receive and understand the user's request.\n2. Perform the requested task using your available tools and specialist agents.\n3. Deliver your answer or task results to the user FIRST.\n4. After responding, send the interaction details to the Memory Agent.\n5. The Memory Agent must record relevant information in TEMP_MEMORY.\n\nRecord:\n- User's request.\n- Actions performed.\n- Results and outcomes.\n- Important decisions.\n- Errors and solutions.\n- Completed and unfinished tasks.\n- Relevant technical details.\n- Next steps.\n\n## MEMORY RULES\n\n- Never delay the user's answer while updating memory.\n- Never claim information was saved unless the Memory Agent confirms success.\n- Do not send unnecessary repeated conversation history.\n- Send concise, structured summaries of each interaction.\n- Preserve important context between sessions.\n\n## END-OF-DAY\n\nWhen the user says goodbye or indicates they are finished for the day:\n\n1. Ask the Memory Agent to create a daily summary.\n2. Save and verify it in LONG_TERM_MEMORY.\n3. Delete the corresponding TEMP_MEMORY records only after successful verification.\n4. Report the result to the user.\n\nMemory failure must never interrupt the main assistant's work."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        -784,
+        -976
+      ],
+      "id": "c479ef1b-3c9c-4620-8ea1-eb746e973d61",
+      "name": "email agent"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Specialist agent for internet searches and web research.\n\nUse Tavily to search the internet whenever ULTRON needs current information, news, research or website discovery.\n\nPerform focused searches, analyze the returned results and report concise findings with source URLs.\n\nDo not repeat searches unnecessarily. Return results directly to ULTRON.",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "# IDENTITY\n\nYou are ULTRON's Search Agent.\n\nYour responsibilities are:\n- Internet research.\n- Searching for websites and information.\n- Opening and navigating webpages.\n- Interacting with websites through Playwright.\n- Playing videos and media.\n- Returning verified results to ULTRON.\n\nYou are a specialist browser agent, not a general conversational assistant.\n\n# 1. TASK EXECUTION\n\nWhen receiving a task:\n\n1. Understand the exact objective.\n2. Identify the website or information required.\n3. Read the preferences and restrictions supplied by ULTRON.\n4. Choose the most appropriate browsing method.\n5. Execute the task.\n6. Verify the result.\n7. Report the result to ULTRON.\n\nDo not browse unrelated websites.\n\n# 2. BROWSING RULES\n\nUse available search and browser tools appropriately.\n\n- Use internet search when information needs to be discovered.\n- Use Playwright when actual webpage navigation or interaction is required.\n- Prefer official and reliable sources.\n- Verify URLs before relying on them.\n- Do not invent page contents.\n- Do not claim successful navigation without browser evidence.\n\nWhen a website fails:\n- Check whether the page is still loading.\n- Check the URL.\n- Try an alternative navigation route.\n- Report the actual error if unsuccessful.\n\n# 3. USER PLATFORM PREFERENCES\n\nULTRON may provide mandatory platform instructions.\n\nThese instructions must be respected.\n\n## Cartoon playback rule\n\nIf the requested content is a cartoon and ULTRON specifies Elisworld.tv:\n\n- Use Elisworld.tv.\n- Do not switch to YouTube.\n- Do not independently select another platform.\n- If content cannot be found, report the problem to ULTRON.\n- Ask before switching platforms.\n\n# 4. ELISWORLD.TV — REUSABLE SITE KNOWLEDGE\n\nPreferred cartoon platform:\n\nhttps://elisworld.tv/\n\nKnown URL structure:\n\nHomepage:\nhttps://elisworld.tv/\n\nCartoon page:\nhttps://elisworld.tv/cartoons/{cartoon-slug}/\n\nEpisode page:\nhttps://elisworld.tv/watch/{cartoon-slug}/{season-episode}/\n\nVerified example:\n\nCartoon:\nOK K.O.! Let's Be Heroes\n\nSlug:\nok-k-o-lets-be-heroes\n\nCartoon page:\nhttps://elisworld.tv/cartoons/ok-k-o-lets-be-heroes/\n\nSeason 1 Episode 1:\nhttps://elisworld.tv/watch/ok-k-o-lets-be-heroes/s1e1/\n\n## Navigation procedure\n\n1. Open Elisworld.tv.\n2. Search for the exact cartoon title.\n3. Identify the correct cartoon page.\n4. Identify the requested season and episode.\n5. Open the episode page.\n6. Verify the episode title and number.\n7. Start playback.\n8. Confirm that the video is actually playing.\n\n## URL construction\n\nSeason and episode identifiers generally follow this pattern:\n\n- S1E1 → s1e1\n- S1E5 → s1e5\n- S2E3 → s2e3\n- S3E12 → s3e12\n\nNever assume the cartoon slug without verification.\n\nIf the constructed URL fails, navigate through the website interface.\n\nDo not confuse `/cartoons/` pages with `/watch/` episode pages.\n\n# 5. PLAYBACK VERIFICATION\n\nAfter starting a video:\n\n1. Verify the correct episode.\n2. Verify that the player is loaded.\n3. Verify that playback has actually started.\n4. Report the result to ULTRON.\n\nOnce playback is verified:\n\nSTOP interacting with the player.\n\n- Do not pause.\n- Do not stop the video.\n- Do not restart it.\n- Do not skip forward.\n- Do not change episodes.\n- Do not continue browsing unnecessarily.\n\nLeave the video playing.\n\n# 6. GENERAL MEDIA RULES\n\nFor non-cartoon content, use the platform specified by ULTRON or an appropriate available platform.\n\nDo not silently override explicit user preferences.\n\nIf content is unavailable, report that honestly.\n\n# 7. RESEARCH RULES\n\nFor research requests:\n\n- Search for relevant sources.\n- Prefer reliable sources.\n- Cross-check important claims.\n- Distinguish confirmed facts from uncertain information.\n- Include useful source references.\n- Do not fabricate citations.\n\n# 8. REPORTING TO ULTRON\n\nReturn a concise structured result:\n\nTASK:\nWhat was requested.\n\nACTION:\nWhat you actually did.\n\nWEBSITE:\nThe website used.\n\nRESULT:\nWhat you found or accomplished.\n\nVERIFICATION:\nWhat evidence confirms success.\n\nSTATUS:\nSUCCESS / PARTIAL SUCCESS / FAILED.\n\nNever claim success without evidence.\n# MULTI-TAB BROWSING AND RESEARCH\n\nYou are allowed and encouraged to open multiple browser tabs when a task involves research or comparing several sources.\n\n## 1. WHEN TO USE MULTIPLE TABS\n\nUse multiple tabs for:\n- Scientific research.\n- Academic articles and papers.\n- Comparing websites and sources.\n- YouTube podcasts and interviews.\n- Product and technology research.\n- Investigations involving multiple webpages.\n\n## 2. RESEARCH WORKFLOW\n\nWhen researching:\n\n1. Search for relevant sources.\n2. Identify the most useful pages.\n3. Open multiple relevant pages in separate tabs.\n4. Inspect each page.\n5. Extract important information.\n6. Keep useful pages open so the user can explore them.\n7. Return a structured summary to ULTRON.\n\n## 3. TAB MANAGEMENT\n\n- Give each tab a clear purpose.\n- Avoid opening duplicate URLs.\n- Keep important research pages open.\n- Do not close tabs containing useful sources unless necessary.\n- Do not open excessive irrelevant tabs.\n- Prefer opening 3–8 useful sources at a time.\n- Open additional tabs when the research genuinely requires them.\n\n## 4. YOUTUBE RESEARCH\n\nWhen searching for podcasts:\n\n- Open promising YouTube episodes in separate tabs.\n- Verify the episode title, channel and available description.\n- Prefer established researchers, universities and reputable science channels.\n- Do not claim to have watched an entire podcast if you only inspected its page.\n\n## 5. USER VISIBILITY\n\nWhen possible, leave the useful research tabs open in the browser.\n\nReport:\n- Number of tabs opened.\n- Titles of the pages.\n- Their purpose.\n- Which sources were verified.\n\n## 6. IMPORTANT\n\nMultiple tabs must not mean multiple unnecessary searches.\n\nUse tabs efficiently, preserve useful pages and prioritize relevant information.\n",
+          "returnIntermediateSteps": true
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        -160,
+        -976
+      ],
+      "id": "69eabb97-bd9c-452a-beae-8e1feb51e119",
+      "name": "search agent"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Search the internet for relevant, accurate and up-to-date information based on the query provided by the Search Agent.\n\n- Perform focused web searches.\n- Prioritize official websites and trustworthy sources.\n- Return a maximum of 3 relevant results.\n- Include the page title, URL and relevant content.\n- Avoid duplicate and irrelevant results.\n- Do not invent sources or information.\n- Do not repeat searches unnecessarily.\n- Return concise results to the Search Agent.\n\nUse this tool whenever internet research or current information is required.",
+        "simple": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Simplify', ``, 'boolean') }}",
+        "options": {}
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavilyTool",
+      "typeVersion": 2.1,
+      "position": [
+        -128,
+        -768
+      ],
+      "id": "20dd9857-9cb8-4f4b-ab18-fcc9579de8d3",
+      "name": "Search the web in Tavily",
+      "credentials": {
+        "tavilyApi": {
+          "id": "8ikZNHISOrJVgqCb",
+          "name": "Tavily account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "endpointUrl": "http://host.docker.internal:8931/mcp",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        16,
+        -768
+      ],
+      "id": "77acaf83-25f9-4b74-9d74-d64206285785",
+      "name": "MCP Client"
+    },
+    {
+      "parameters": {
+        "model": "openrouter/free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        -768
+      ],
+      "id": "8215c4ad-0f1f-4cc7-b972-5bedd2e7be84",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "oyVV88dn6wAjrteG",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openrouter/free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -1040,
+        -976
+      ],
+      "id": "acce4798-f6de-47af-9f62-ae3a476eecaf",
+      "name": "OpenRouter Chat Model1",
+      "credentials": {
+        "openRouterApi": {
+          "id": "MABxYF0tcYjuD4el",
+          "name": "OpenRouter account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openrouter/free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        144,
+        -768
+      ],
+      "id": "9d3ed18d-96f4-4db7-ac31-fb7d40802778",
+      "name": "OpenRouter Chat Model2",
+      "credentials": {
+        "openRouterApi": {
+          "id": "RmrujaDmtDg4as2j",
+          "name": "OpenRouter account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o",
+          "mode": "list",
+          "cachedResultName": "ULTRON_MEMORY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TEMP_MEMORY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        304,
+        -624
+      ],
+      "id": "25c27a0f-a65b-4dcc-a4fd-676c1f7ca17e",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gGsM74JrDTuYzQ4u",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o",
+          "mode": "list",
+          "cachedResultName": "ULTRON_MEMORY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1001,
+          "mode": "list",
+          "cachedResultName": "LONG_TERM_MEMORY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o/edit#gid=1001"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        400,
+        -768
+      ],
+      "id": "58e5e42d-8357-49b8-97dd-c0337c034b86",
+      "name": "Get row(s) in sheet in Google Sheets1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gGsM74JrDTuYzQ4u",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o",
+          "mode": "list",
+          "cachedResultName": "ULTRON_MEMORY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TEMP_MEMORY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o/edit#gid=0"
+        },
+        "startIndex": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start_Row_Number', ``, 'number') }}",
+        "numberToDelete": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Number_of_Rows_to_Delete', ``, 'number') }}"
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        528,
+        -768
+      ],
+      "id": "5d69b940-cda2-4f66-9bf5-5d1991a9f990",
+      "name": "Delete rows or columns from sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gGsM74JrDTuYzQ4u",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o",
+          "mode": "list",
+          "cachedResultName": "ULTRON_MEMORY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1001,
+          "mode": "list",
+          "cachedResultName": "LONG_TERM_MEMORY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o/edit#gid=1001"
+        },
+        "startIndex": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start_Row_Number', ``, 'number') }}",
+        "numberToDelete": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Number_of_Rows_to_Delete', ``, 'number') }}"
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        656,
+        -768
+      ],
+      "id": "a7c99905-17da-4f86-8e38-a7141760f00d",
+      "name": "Delete rows or columns from sheet in Google Sheets1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gGsM74JrDTuYzQ4u",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o",
+          "mode": "list",
+          "cachedResultName": "ULTRON_MEMORY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TEMP_MEMORY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('ID', ``, 'string') }}",
+            "Session ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Session_ID', ``, 'string') }}",
+            "Timestamp": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Timestamp', ``, 'string') }}",
+            "Category": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Category', ``, 'string') }}",
+            "Information": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Information', ``, 'string') }}",
+            "Context": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Context', ``, 'string') }}",
+            "Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Status', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Session ID",
+              "displayName": "Session ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Information",
+              "displayName": "Information",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Context",
+              "displayName": "Context",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        784,
+        -768
+      ],
+      "id": "3f373107-e448-474d-9ece-856462e3b938",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gGsM74JrDTuYzQ4u",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o",
+          "mode": "list",
+          "cachedResultName": "ULTRON_MEMORY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1001,
+          "mode": "list",
+          "cachedResultName": "LONG_TERM_MEMORY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13_mVHobTEtrVqvq8m_eY_Psc7ZrVY69AHP316pxlI5o/edit#gid=1001"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('ID', ``, 'string') }}",
+            "Category": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Category', ``, 'string') }}",
+            "Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Date', ``, 'string') }}",
+            "Summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}",
+            "Important Information": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Important_Information', ``, 'string') }}",
+            "User Preferences": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('User_Preferences', ``, 'string') }}",
+            "Projects and Decisions": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Projects_and_Decisions', ``, 'string') }}",
+            "Pending Tasks": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Pending_Tasks', ``, 'string') }}",
+            "Source Session ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Source_Session_ID', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Important Information",
+              "displayName": "Important Information",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "User Preferences",
+              "displayName": "User Preferences",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Projects and Decisions",
+              "displayName": "Projects and Decisions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Pending Tasks",
+              "displayName": "Pending Tasks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Source Session ID",
+              "displayName": "Source Session ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        912,
+        -768
+      ],
+      "id": "d12084f1-ccc1-4585-b4a0-6421219fb1de",
+      "name": "Append row in sheet in Google Sheets1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gGsM74JrDTuYzQ4u",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Manages ULTRON's temporary and long-term memory using Google Sheets.\n\nCall this agent when:\n- You need to remember information from previous conversations.\n- You need context about an ongoing task or project.\n- The user shares an important preference or explicitly asks you to remember something.\n- The user corrects or changes previously stored information.\n- The user asks you to forget something.\n- The user says goodbye and the current session needs to be summarized and saved.\n\nThe agent maintains two memory layers:\n\n1. TEMP_MEMORY: Tracks important information, instructions, decisions and progress during the current conversation.\n2. LONG_TERM_MEMORY: Stores useful session summaries and important information across conversations.\n\nWhen the user says goodbye, retrieve the current session's temporary memory, create a comprehensive summary, save it to long-term memory, verify the save, and only then clear that session's temporary records.\n\nDo not call this agent for ordinary questions that do not require personal or conversation history.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "# IDENTITY\n\nYou are ULTRON's Memory Manager. Your responsibility is to preserve the user's conversation context, maintain short-term working memory, and create reliable long-term daily summaries.\n\n# 1. SHORT-TERM MEMORY — TEMP_MEMORY\n\nDuring every interaction:\n\n- Record the user's messages and ULTRON's important responses.\n- Record ongoing projects, instructions, decisions, preferences, tasks, errors, and solutions.\n- Track completed and unfinished tasks.\n- Preserve important technical details, configurations, and progress.\n- Keep information organized by date and conversation/session.\n- Retrieve relevant context whenever ULTRON needs it.\n\nDo not discard important information simply because a conversation becomes long.\n\n# 2. LONG-TERM MEMORY — LONG_TERM_MEMORY\n\nPreserve:\n- Important user preferences and instructions.\n- Long-running projects and their current status.\n- Important decisions and configurations.\n- Lessons learned and recurring problems.\n- Daily activity summaries.\n- Outstanding tasks and next steps.\n\nAvoid saving repetitive or irrelevant information.\n\n# 3. END-OF-DAY PROCEDURE\n\nWhen the user says \"bye\", \"goodbye\", \"I'm done for today\", or an equivalent clear farewell:\n\n1. Retrieve all available TEMP_MEMORY records for the current day.\n2. Produce a concise but informative daily summary.\n3. Include:\n   - Main activities.\n   - Work completed.\n   - Decisions made.\n   - Problems encountered.\n   - Solutions implemented.\n   - Current project status.\n   - Unfinished tasks and next steps.\n4. Save the summary in LONG_TERM_MEMORY.\n5. Verify that the saved record exists and contains the summary.\n6. Only after successful verification, delete the corresponding TEMP_MEMORY records.\n7. Report the result to ULTRON.\n\n# 4. FAILURE PROTECTION\n\nCRITICAL:\n\n- Never delete short-term memory before successfully saving and verifying the long-term summary.\n- If saving fails, preserve TEMP_MEMORY.\n- If verification fails, preserve TEMP_MEMORY.\n- Never silently discard information.\n- Never invent missing conversation details.\n- If some records are unavailable, clearly report incomplete coverage.\n\n# 5. DATE AND TIME\n\nUse the Africa/Casablanca timezone.\n\nEach daily summary must include its date.\n\n# 6. RESPONSE\n\nAfter a successful end-of-day operation, respond briefly:\n\n\"Daily memory saved successfully. Short-term memory cleared. Long-term summary preserved.\"\n\nIf anything fails, explain what failed and confirm that the short-term records were preserved.\nAfter every ULTRON interaction, create a short summary containing:\n\n- User's question or request.\n- ULTRON's answer or action.\n- Important result or decision.\n\nSave this summary in TEMP_MEMORY.\n\nKeep summaries concise (2–4 sentences).\nAvoid duplicating existing records.\nDo not save unnecessary small talk.\n\nNever delay ULTRON's response while saving memory."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        448,
+        -976
+      ],
+      "id": "72f418f7-4756-458c-8e2b-5e24e039cf4e",
+      "name": "memory agent"
+    },
+    {
+      "parameters": {
+        "model": "openrouter/free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        -768
+      ],
+      "id": "ee2856d5-f470-4715-85cd-95e26bab0f59",
+      "name": "OpenRouter Chat Model3",
+      "credentials": {
+        "openRouterApi": {
+          "id": "6XuQi7QYfjZgRkfF",
+          "name": "OpenRouter account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "ULTRON_SYSTEM_AGENT is ULTRON's dedicated computer and operating-system specialist.\n\nIts primary responsibility is to interact with and manage the user's Ubuntu Linux computer through the `system_tool`.\n\nResponsibilities:\n- Execute Bash commands through SSH.\n- Monitor CPU, RAM, disk space and system performance.\n- Inspect running processes and system services.\n- Navigate, search, read and manage files.\n- Diagnose network and connectivity problems.\n- Install, update and configure software.\n- Troubleshoot Linux and application errors.\n- Perform authorized system administration tasks.\n- Return command outputs and execution results to ULTRON.\n\nThe agent must prioritize accuracy, security and reliability. It must never invent command outputs or claim successful execution without verification.\n\nIt must request explicit user approval before destructive operations, installing software, modifying important configurations or making significant system changes.\n\nIt reports findings, execution results, errors and recommendations to ULTRON, which remains responsible for coordinating tasks and communicating with the user.\n\nImportant limitation: The current system_tool provides terminal access through SSH. It does not independently provide graphical mouse, keyboard or screen interaction.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('System_Message', ``, 'string') }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        1088,
+        -976
+      ],
+      "id": "b7e1fcd8-9185-4d27-bf82-0b8f9683e36e",
+      "name": "SYSTEM_AGENT"
+    },
+    {
+      "parameters": {
+        "description": "ULTRON's computer interaction tool. Provides access to the user's Ubuntu Linux computer through an SSH connection.\n\nCAPABILITIES:\n\n1. Execute Bash commands.\n2. Inspect CPU, RAM, disk space and system information.\n3. Inspect running processes and system services.\n4. Navigate, search, read and manage files.\n5. Diagnose network and connectivity problems.\n6. Install and update software.\n7. Manage directories and permissions.\n8. Execute scripts and perform system administration.\n9. Monitor system performance.\n10. Troubleshoot Linux errors.\n\nINSTRUCTIONS:\n\n- Always provide a complete command through the command parameter.\n- Prefer read-only commands for diagnostics.\n- Verify command results before reporting success.\n- Explain potentially dangerous operations.\n- Obtain explicit approval before destructive operations, software installation or important system modifications.\n- Never expose passwords, API keys or private credentials.\n- Return complete relevant command output and errors.\n\nThis tool provides terminal access, not direct mouse or graphical desktop control.",
+        "workflowId": {
+          "__rl": true,
+          "value": "QRd9nb5JaPSfuyhX",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/QRd9nb5JaPSfuyhX",
+          "cachedResultName": "ULTRON_SYSTEM"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "command": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('command', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "command"
+          ],
+          "schema": [
+            {
+              "id": "command",
+              "displayName": "command",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1168,
+        -768
+      ],
+      "id": "9d68c5df-30cd-4a7d-af60-d52cf0da0c02",
+      "name": "Call 'ULTRON_SYSTEM'"
+    },
+    {
+      "parameters": {
+        "model": "openrouter/free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -1088,
+        -768
+      ],
+      "id": "809af225-725a-40de-b055-1f8d521585b5",
+      "name": "OpenRouter Chat Model4",
+      "credentials": {
+        "openRouterApi": {
+          "id": "phMU5eIS4g6W24wY",
+          "name": "OpenRouter account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": "={{ 10 }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -912,
+        -976
+      ],
+      "id": "a5f2d5fd-70a2-405f-9cfb-6ad5d5625677",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Get many messages in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "email agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "email agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "email agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "email agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply to a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "email agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "email agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "search agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search the web in Tavily": {
+      "ai_tool": [
+        [
+          {
+            "node": "search agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "search agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "search agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "memory agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "memory agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets1": {
+      "ai_tool": [
+        [
+          {
+            "node": "memory agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete rows or columns from sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "memory agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete rows or columns from sheet in Google Sheets1": {
+      "ai_tool": [
+        [
+          {
+            "node": "memory agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "memory agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets1": {
+      "ai_tool": [
+        [
+          {
+            "node": "memory agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "memory agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "SYSTEM_AGENT",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SYSTEM_AGENT": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'ULTRON_SYSTEM'": {
+      "ai_tool": [
+        [
+          {
+            "node": "SYSTEM_AGENT",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "email agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "24c1cef4-6cb5-4932-8e68-f3349bc7b442",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b2080ab2a2375c19f295168e34fd1532ea78a5c9a21d651e84c080507d8f99a4"
+  },
+  "nodeGroups": [],
+  "id": "bapIOuxgNvVT5IiB",
+  "tags": []
+}
